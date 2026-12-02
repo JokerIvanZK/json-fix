@@ -14,6 +14,14 @@ index.html   ← 全部代码（HTML + CSS + JS，5,678 行，约 221 KB）
 2. 双击用浏览器打开（没有构建步骤，也不需要 `npm install`）
 3. 把坏掉的 JSON 粘到左边，右边立刻给出修复结果
 
+## 部署到 Cloudflare Pages
+
+### 方式一：连接 Git 仓库（推荐，推代码即自动部署）
+
+1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+2. 选择本仓库，**构建命令留空**，**输出目录填 `/`**
+3. 保存。之后每次 `git push` 到 `main` 都会自动部署，预览分支也会生成独立预览地址
+
 ## 致谢
 
 交互与组件设计参考 [LeiBox](https://leibox.pantoria.cn) 组件库，并全部以原生 DOM / Canvas / CSS 重写为零依赖实现：
