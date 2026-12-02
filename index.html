@@ -4969,7 +4969,7 @@ function downloadPageSource() {
   }
 
   const html = '<!doctype html>\n' + clone.outerHTML;
-  saveBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), 'json-fix.html');
+  saveBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), 'index.html');
   toast('已下载本页源码');
 }
 document.getElementById('downloadSrcBtn').addEventListener('click', downloadPageSource);
