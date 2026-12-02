@@ -376,7 +376,7 @@ button,select,.switch,.switch-opt,.ln.collapsible,.k,.idx,.s,.n,.b,.nl,.caret{
 
 /* Secondary & Ghost Buttons */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;
   height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--bd);
   background:var(--surface);color:var(--fg);font-size:12px;font-weight:500;
   cursor:pointer;white-space:nowrap;user-select:none;touch-action:manipulation;
@@ -856,7 +856,7 @@ body.resizing-v{cursor:row-resize;user-select:none}
   .appbar{min-height:48px}
   .logo{width:28px;height:28px;flex-basis:28px;border-radius:8px}
   .brand-title{font-size:14.5px}
-  #downloadSrcBtn{padding:0 9px}
+  #repoBtn{padding:0 9px}
   .split{gap:0;padding:8px max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
   .pane{
     border-radius:12px;
@@ -973,8 +973,8 @@ body.resizing .sp-hud,body.resizing-v .sp-hud{
 [data-theme="dark"] .wt-name{color:#f4f4f6}
 
 @media (max-width:540px){
-  #downloadSrcBtn .btn-text{display:none}
-  #downloadSrcBtn{width:32px;padding:0}
+  #repoBtn .btn-text{display:none}
+  #repoBtn{width:32px;padding:0}
   .wheel-trigger{width:32px;height:32px;padding:0;justify-content:center}
   .wheel-trigger .wt-name{display:none}
 }
@@ -2053,12 +2053,14 @@ body.resizing .sp-hud,body.resizing-v .sp-hud{
     </span>
     <span class="wt-name" id="wheelTriggerName">液态玻璃</span>
   </button>
-  <button class="btn ghost sm" id="downloadSrcBtn" aria-label="下载源码" data-tip="下载本页 HTML 源码">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M8 2.5v7.5"/><path d="M4.8 7.2L8 10.4l3.2-3.2"/><path d="M3 13.2h10"/>
+  <a class="btn ghost sm" id="repoBtn" href="https://github.com/JokerIvanZK/json-fix"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="在 GitHub 上查看源码" data-tip="在 GitHub 上查看源码（新标签页打开）">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
     </svg>
-    <span class="btn-text">下载源码</span>
-  </button>
+    <span class="btn-text">GitHub</span>
+  </a>
   <!-- LeiBox pixel-toggle: 像素日夜切换开关 (WebGL2 玻璃折射 + 像素粒子重组) -->
   <button class="pixel-toggle" id="themeBtn" type="button" role="switch" aria-checked="true"
           aria-label="日间模式" data-tip="点击或拖动切换日夜主题">
@@ -4843,140 +4845,6 @@ downloadBtn.addEventListener('click', function () {
   toast('已下载 ' + name);
 });
 
-function downloadPageSource() {
-  const clone = document.documentElement.cloneNode(true);
-
-  const bodyClone = clone.querySelector('body');
-  if (bodyClone) bodyClone.className = '';
-
-  const outClone = clone.querySelector('#out');
-  if (outClone) outClone.innerHTML = '';
-
-  const bannerClone = clone.querySelector('#banner');
-  if (bannerClone) bannerClone.innerHTML = '';
-
-  const partsClone = clone.querySelector('#partsBar');
-  if (partsClone) { partsClone.innerHTML = ''; partsClone.setAttribute('hidden', ''); }
-
-  const gutterClone = clone.querySelector('#gutter');
-  if (gutterClone) { gutterClone.innerHTML = '<div>1</div>'; gutterClone.removeAttribute('data-stamp'); }
-
-  const inMetaClone = clone.querySelector('#inMeta');
-  if (inMetaClone) inMetaClone.textContent = '0 行 · 0 字符';
-
-  const editorClone = clone.querySelector('#editor');
-  if (editorClone) editorClone.textContent = '';
-
-  const paneOutClone = clone.querySelector('#paneOut');
-  if (paneOutClone) {
-    paneOutClone.classList.remove('beam-flare');
-    paneOutClone.removeAttribute('data-beam');
-  }
-
-  const splitClone = clone.querySelector('#split');
-  if (splitClone) splitClone.removeAttribute('style');
-
-  const handleClone = clone.querySelector('#splitter');
-  if (handleClone) {
-    handleClone.removeAttribute('style');
-    handleClone.setAttribute('aria-orientation', 'vertical');
-    handleClone.setAttribute('aria-label', '调整左右面板宽度');
-    handleClone.setAttribute('aria-valuemin', '22');
-    handleClone.setAttribute('aria-valuemax', '78');
-    handleClone.setAttribute('aria-valuenow', '42');
-  }
-  clone.querySelectorAll('.sp-ink, .sp-outline').forEach(function (path) {
-    path.setAttribute('d', 'M40 50 Q40 80 40 110');
-    path.removeAttribute('style');
-  });
-
-  ['#viewSwitch', '#fmtSwitch', '#indentSwitch'].forEach(function (sel) {
-    const sw = clone.querySelector(sel);
-    if (!sw) return;
-    sw.setAttribute('data-at', '0');
-    sw.removeAttribute('data-dragging');
-    sw.removeAttribute('data-dragged');
-    const thumb = sw.querySelector('.switch-thumb');
-    if (thumb) thumb.removeAttribute('style');
-    sw.querySelectorAll('.switch-opt').forEach(function (opt, idx) {
-      opt.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
-    });
-  });
-
-  const wheelOvClone = clone.querySelector('#themeWheelOverlay');
-  if (wheelOvClone) {
-    wheelOvClone.setAttribute('data-active', 'false');
-    wheelOvClone.setAttribute('data-open', 'false');
-    wheelOvClone.setAttribute('data-moving', 'false');
-    wheelOvClone.setAttribute('aria-hidden', 'true');
-    const stageClone = wheelOvClone.querySelector('#themeWheelStage');
-    if (stageClone) stageClone.removeAttribute('style');
-    const menuClone = wheelOvClone.querySelector('#themeWheelMenu');
-    if (menuClone) menuClone.setAttribute('inert', '');
-    const plusClone = wheelOvClone.querySelector('#themeWheelPlus');
-    if (plusClone) plusClone.removeAttribute('style');
-    const toggleClone = wheelOvClone.querySelector('#themeWheelToggle');
-    if (toggleClone) toggleClone.setAttribute('aria-expanded', 'false');
-    wheelOvClone.querySelectorAll('.rm-action').forEach(function (b, idx) {
-      b.removeAttribute('style');
-      b.style.setProperty('--rm-swatch', THEME_LIST[idx] ? THEME_LIST[idx].swatch : '#18181b');
-      b.removeAttribute('data-radius');
-      b.removeAttribute('data-reveal');
-      const isDef = THEME_LIST[idx] && THEME_LIST[idx].id === DEFAULT_STYLE;
-      b.setAttribute('data-selected', isDef ? 'true' : 'false');
-      b.setAttribute('aria-checked', isDef ? 'true' : 'false');
-      b.setAttribute('tabindex', '-1');
-      b.setAttribute('inert', '');
-    });
-  }
-  const wtClone = clone.querySelector('#wheelTrigger');
-  if (wtClone) wtClone.setAttribute('aria-expanded', 'false');
-  const wtnClone = clone.querySelector('#wheelTriggerName');
-  if (wtnClone && THEME_MAP[DEFAULT_STYLE]) wtnClone.textContent = THEME_MAP[DEFAULT_STYLE].name;
-
-  const spHudClone = clone.querySelector('#spHud');
-  if (spHudClone) spHudClone.textContent = '42 : 58';
-  clone.querySelectorAll('.pane').forEach(function (p) { p.removeAttribute('style'); });
-
-  const treeToolsClone = clone.querySelector('#treeTools');
-  if (treeToolsClone) treeToolsClone.setAttribute('style', 'display:none');
-
-  ['#applyBtn', '#copyBtn', '#downloadBtn'].forEach(function (sel) {
-    const b = clone.querySelector(sel);
-    if (b) b.setAttribute('disabled', '');
-  });
-  const copyClone = clone.querySelector('#copyBtn');
-  if (copyClone) {
-    copyClone.classList.remove('copied');
-    const ico = copyClone.querySelector('.copy-ico');
-    const lbl = copyClone.querySelector('.copy-label');
-    if (ico) ico.innerHTML = ICONS.copy;
-    if (lbl) lbl.textContent = '复制';
-  }
-
-  const tipClone = clone.querySelector('#fluidTip');
-  if (tipClone) {
-    tipClone.className = 'fluid-tip';
-    tipClone.textContent = '';
-    tipClone.removeAttribute('style');
-    tipClone.setAttribute('aria-hidden', 'true');
-  }
-  const toastClone = clone.querySelector('#toast');
-  if (toastClone) { toastClone.className = 'toast'; toastClone.textContent = ''; }
-
-  clone.setAttribute('data-theme', 'light');
-  clone.setAttribute('data-style', DEFAULT_STYLE);
-  const themeClone = clone.querySelector('#themeBtn');
-  if (themeClone) {
-    themeClone.setAttribute('aria-checked', 'true');
-    themeClone.removeAttribute('data-dragging');
-  }
-
-  const html = '<!doctype html>\n' + clone.outerHTML;
-  saveBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), 'index.html');
-  toast('已下载本页源码');
-}
-document.getElementById('downloadSrcBtn').addEventListener('click', downloadPageSource);
 
 expandBtn.addEventListener('click', function () {
   out.querySelectorAll('.nd.collapsed').forEach(function (nd) {
